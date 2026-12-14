@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   CarFront, Wrench, CalendarDays, Users, Plus, RefreshCw,
   Clock3, FileText, ClipboardList, UserRound, Trash2, Edit3,
@@ -124,12 +124,14 @@ export default function Dashboard({
 }) {
   const { user, logout } = useAuth();
   const nav = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const isAdmin = admin || user?.role === 'ADMIN';
   const isService = !isAdmin && (service || user?.role === 'SERVICE');
   const isOwner = !isAdmin && !isService;
 
-  const [t, setT] = useState('overview');
+  const initialTab = searchParams.get('tab') || 'overview';
+  const [t, setT] = useState(initialTab);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
@@ -142,6 +144,7 @@ export default function Dashboard({
   const [documents, setDocuments] = useState([]);
   const [testDrives, setTestDrives] = useState([]);
   const [stats, setStats] = useState({});
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   const [showVehicle, setShowVehicle] = useState(false);
   const [editVehicle, setEditVehicle] = useState(null);
@@ -195,6 +198,39 @@ export default function Dashboard({
     : isService
       ? tabsService
       : tabsOwner;
+
+  useEffect(() => {
+    const requested = searchParams.get('tab');
+    if (requested && routeTabs.some(([id]) => id === requested)) {
+      setT(requested);
+    }
+  }, [searchParams, isAdmin, isService]);
+
+  function selectTab(id) {
+    setT(id);
+    if (id === 'overview') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ tab: id });
+    }
+  }
+
+  async function refreshNotifications() {
+    if (isService) {
+      setUnreadNotifications(0);
+      return;
+    }
+    try {
+      const res = await api.get(isAdmin ? '/admin/notifications' : '/notifications');
+      const rows = res.data || [];
+      const relevant = isAdmin
+        ? rows.filter(n => n.targetRole === 'ADMIN')
+        : rows;
+      setUnreadNotifications(relevant.filter(n => !(n.read || n.readAt)).length);
+    } catch {
+      setUnreadNotifications(0);
+    }
+  }
 
   async function load() {
     setLoading(true);
@@ -268,6 +304,8 @@ export default function Dashboard({
           });
         }
       }
+
+      await refreshNotifications();
     } catch (e) {
       setError(
         e.response?.data?.message ||
@@ -442,10 +480,13 @@ export default function Dashboard({
           <button
             key={id}
             className={t === id ? 'side-link active' : 'side-link'}
-            onClick={() => setT(id)}
+            onClick={() => selectTab(id)}
           >
             <Icon size={17} />
-            {label}
+            <span>{label}</span>
+            {(id === 'bills' || id === 'billing') && unreadNotifications > 0 && (
+              <span className="side-badge">{unreadNotifications}</span>
+            )}
           </button>
         ))}
 
@@ -518,8 +559,8 @@ export default function Dashboard({
         ) : (
           <>
             {/* OVERVIEW */}
-            {t === 'bills' && isOwner && <BillingCenter />}
-            {t === 'billing' && isAdmin && <BillingCenter admin />}
+            {t === 'bills' && isOwner && <BillingCenter onUpdated={refreshNotifications} />}
+            {t === 'billing' && isAdmin && <BillingCenter admin onUpdated={refreshNotifications} />}
 
             {t === 'overview' && (
               <>

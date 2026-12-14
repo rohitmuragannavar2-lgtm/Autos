@@ -28,6 +28,7 @@ import ModelDetails from './pages/ModelDetails';
 import Innovation from './pages/Innovation';
 import Discover from './pages/Discover';
 import TestDrive from './pages/TestDrive';
+import RazorpayCheckoutPage from './pages/RazorpayCheckoutPage';
 
 function getDashboardPath(role) {
   const normalizedRole = String(role || '').toUpperCase();
@@ -110,6 +111,16 @@ function Header() {
   );
 }
 
+function PayGuard({ children }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  const role = String(user.role || '').toUpperCase();
+  if (role !== 'OWNER' && role !== 'ADMIN') {
+    return <Navigate to={getDashboardPath(role)} replace />;
+  }
+  return children;
+}
+
 function Guard({ children, role }) {
   const { user } = useAuth();
 
@@ -146,6 +157,16 @@ export default function App() {
 
         <Route path="/login" element={<Auth />} />
         <Route path="/register" element={<Auth register />} />
+
+        {/* RAZORPAY CHECKOUT PAGE */}
+        <Route
+          path="/pay/:invoiceId"
+          element={
+            <PayGuard>
+              <RazorpayCheckoutPage />
+            </PayGuard>
+          }
+        />
 
         {/* OWNER DASHBOARD */}
         <Route

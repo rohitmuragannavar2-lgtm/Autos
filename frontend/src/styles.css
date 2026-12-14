@@ -63,3 +63,116 @@ a{text-decoration:none;color:inherit}button{cursor:pointer}button:disabled{opaci
 @media(max-width:650px){.admin-charts{grid-template-columns:1fr}.chart-card:last-child{grid-column:auto}.donut-layout{justify-content:flex-start}}
 
 .demo-login-note{display:flex;flex-direction:column;gap:5px;padding:12px 14px;margin:0 0 16px;background:#f3f7fb;border:1px solid #e1e9f1;color:#526274;font-size:10px}.demo-login-note b{font-size:11px;color:#172536}.demo-login-note small{color:#82909d;margin-top:3px}
+
+
+/* Razorpay Checkout & enhanced billing/notification styles */
+.side-badge { margin-left:auto; background:#3189fa; color:#fff; font-size:10px; font-weight:700; min-width:20px; height:20px; border-radius:999px; display:inline-grid; place-items:center; padding:0 6px; }
+.billing-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.billing-summary-card { background:#fff; border:1px solid #e7ebef; border-radius:14px; padding:16px 18px; }
+.billing-summary-card span { display:block; font-size:11px; color:#778493; }
+.billing-summary-card strong { display:block; font:700 24px Manrope,sans-serif; margin-top:6px; color:#172536; }
+.billing-banner { justify-content:space-between; flex-wrap:wrap; border-radius:12px; }
+.btn-compact { padding:8px 13px !important; gap:7px !important; font-size:11px !important; border-radius:8px; }
+.invoice-action-btns { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pdf-locked-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:8px; background:#f3f5f8; color:#6b7a8c; font-size:11px; font-weight:600; border:1px dashed #cfd8e3; }
+.pdf-ready-btn { color:#176b39 !important; border-color:#b8e3c8 !important; background:#eefaf3 !important; border-radius:8px; }
+.paid-verified-tag { display:inline-flex; align-items:center; gap:5px; color:#176b39; font-size:11px; font-weight:700; }
+
+.billing-center .notification-row { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:1px solid #e8ebf0; padding:15px 12px; border-radius:10px; }
+.billing-center .notification-row.is-unread { background:#f5f9ff; border-left:3px solid #176bd2; }
+.notification-main { flex:1; min-width:0; }
+.notification-title-line { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.notif-owner { font-size:12px; font-weight:600; color:#172b4d !important; }
+.notif-pill { font-size:9px; font-weight:800; letter-spacing:.6px; padding:3px 7px; border-radius:999px; }
+.notif-pill.unread { background:#e3efff; color:#1259b5; }
+.notif-pill.read { background:#e8f6ee; color:#1d7244; }
+.notification-actions { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; }
+.notif-lock-note { font-size:10px; color:#7d8b99; text-align:right; }
+.notif-read-done { display:inline-flex; align-items:center; gap:5px; color:#1d7244; font-size:11px; font-weight:700; }
+
+/* Razorpay Modal */
+.rzp-modal { width:min(760px,100%); background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 28px 80px rgba(6,20,33,.45); border:1px solid #dbe3ec; }
+.rzp-header { background:linear-gradient(135deg,#072654 0%,#124696 100%); color:#fff; padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.rzp-brand { display:flex; align-items:center; gap:12px; }
+.rzp-logo { width:40px; height:40px; border-radius:10px; background:#fff; color:#0b2c5c; font:800 14px Manrope,sans-serif; display:grid; place-items:center; }
+.rzp-brand strong { display:block; font-size:15px; }
+.rzp-brand span { display:block; font-size:11px; color:#c8dbf5; margin-top:2px; }
+.rzp-header-right { display:flex; align-items:center; gap:10px; }
+.rzp-test-badge { font-size:10px; font-weight:800; letter-spacing:.7px; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.3); }
+.rzp-close-btn { border:0; background:rgba(255,255,255,.15); color:#fff; width:32px; height:32px; border-radius:8px; display:grid; place-items:center; }
+.rzp-amount-bar { background:#f5f8fc; padding:14px 22px; border-bottom:1px solid #e4ebf2; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.rzp-amount-bar small { display:block; font-size:10px; letter-spacing:.8px; color:#6b7a8c; font-weight:700; }
+.rzp-amount-bar strong { font:800 22px Manrope,sans-serif; color:#0d233d; }
+.rzp-order-meta { text-align:right; }
+.rzp-order-meta span { display:block; font-size:11px; font-weight:700; color:#2b4159; }
+.rzp-sdk-toggle { padding:10px 22px; background:#fbfcfe; border-bottom:1px solid #edf1f5; }
+.rzp-sdk-box { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.rzp-sdk-box input { flex:1; min-width:210px; padding:10px 12px; border:1px solid #d5dde7; border-radius:8px; font-size:12px; }
+.rzp-body { display:grid; grid-template-columns:195px minmax(0,1fr); min-height:330px; }
+.rzp-tabs { background:#f7f9fc; border-right:1px solid #e6ecf2; padding:12px 10px; display:flex; flex-direction:column; gap:6px; }
+.rzp-tab { display:flex; align-items:center; gap:10px; border:1px solid transparent; background:transparent; color:#3d4d5e; padding:11px 12px; border-radius:10px; font-size:12px; font-weight:600; text-align:left; }
+.rzp-tab:hover { background:#edf3fb; }
+.rzp-tab.active { background:#fff; color:#1259b5; border-color:#cfe0f7; box-shadow:0 4px 12px rgba(18,89,181,.08); }
+.rzp-pane { padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+.rzp-section { display:grid; gap:14px; }
+.rzp-qr-card { display:flex; align-items:center; gap:16px; padding:14px; border:1px solid #dce5f0; border-radius:12px; background:#f8fbff; }
+.rzp-qr-svg { border:1px solid #dce5f0; border-radius:8px; flex-shrink:0; }
+.rzp-qr-card p { margin:5px 0; font-size:12px; color:#536475; }
+.rzp-qr-card small { font-size:11px; color:#1259b5; font-weight:700; }
+.rzp-chip-group { display:flex; flex-wrap:wrap; gap:8px; }
+.rzp-chip { border:1px solid #d8e1eb; background:#fff; color:#2b3b4c; padding:8px 12px; border-radius:8px; font-size:11px; font-weight:600; }
+.rzp-chip.active { background:#e9f2fe; border-color:#176bd2; color:#1259b5; }
+.rzp-field { display:grid; gap:6px; font-size:11px; font-weight:700; color:#475564; }
+.rzp-field input { padding:10px 12px; border:1px solid #d5dde7; border-radius:9px; font-size:12px; }
+.rzp-two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.rzp-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.rzp-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid #edf1f5; }
+.rzp-pay-btn { flex:1; border-radius:10px; gap:8px !important; }
+.rzp-fail-btn { display:inline-flex; align-items:center; gap:6px; border:1px solid #f0c9c9; background:#fff5f5; color:#a63b3b; padding:13px 14px; border-radius:10px; font-size:11px; font-weight:700; }
+.rzp-footer { background:#f7f9fc; border-top:1px solid #e6ecf2; padding:11px 22px; display:flex; align-items:center; gap:8px; font-size:11px; color:#5a6a7b; }
+
+@media(max-width:700px) {
+  .billing-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .billing-center .notification-row { flex-direction:column; }
+  .notification-actions { align-items:flex-start; }
+  .rzp-body { grid-template-columns:1fr; }
+  .rzp-tabs { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid #e6ecf2; }
+  .rzp-tab { white-space:nowrap; }
+  .rzp-qr-card { flex-direction:column; text-align:center; }
+}
+
+
+/* Dedicated Razorpay Checkout Page & Animated Payment Success Tick */
+.rzp-page-wrap { min-height:calc(100vh - 78px); background:linear-gradient(180deg,#eff4fa 0%,#f7f9fc 100%); padding:34px 5% 70px; display:flex; flex-direction:column; align-items:center; gap:20px; }
+.rzp-page-topbar { width:min(780px,100%); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.rzp-page-badge { display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid #dbe4ef; border-radius:999px; padding:8px 14px; font-size:11px; font-weight:700; color:#124696; }
+.rzp-page-card { width:min(780px,100%); background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 24px 65px rgba(10,30,60,.12); border:1px solid #dbe3ec; }
+.rzp-header-compact { padding:16px 24px; }
+.rzp-status-view { padding:46px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; }
+.rzp-status-view.rzp-page-card:has(.rzp-header-compact) { padding:0; }
+.rzp-processing-body { padding:46px 28px 52px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; }
+.rzp-processing-body h2 { margin:4px 0 0; font:700 24px Manrope,sans-serif; color:#0f243d; }
+.rzp-processing-step { margin:0; font-size:14px; font-weight:600; color:#1259b5; }
+.rzp-spinner { width:54px; height:54px; border-radius:50%; border:4px solid #dce7f5; border-top-color:#1259b5; animation:rzpSpin .85s linear infinite; }
+.rzp-progress-bar { width:min(320px,100%); height:6px; background:#e7eef7; border-radius:999px; overflow:hidden; margin:4px 0; }
+.rzp-progress-bar span { display:block; height:100%; width:45%; background:linear-gradient(90deg,#124696,#2a82f2); border-radius:999px; animation:rzpSlide 1.3s ease-in-out infinite; }
+@keyframes rzpSpin { to { transform:rotate(360deg); } }
+@keyframes rzpSlide { 0% { transform:translateX(-100%); } 100% { transform:translateX(240%); } }
+
+.rzp-success-body { padding:42px 28px 44px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.rzp-tick-circle { width:84px; height:84px; border-radius:50%; background:#e9f8ef; display:grid; place-items:center; margin-bottom:18px; animation:rzpPop .4s cubic-bezier(.22,1.25,.36,1) both; }
+.rzp-tick-svg { width:68px; height:68px; }
+.rzp-tick-ring { stroke:#18a957; stroke-width:3; stroke-dasharray:152; stroke-dashoffset:152; animation:rzpStroke .55s ease forwards; }
+.rzp-tick-check { stroke:#18a957; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:42; stroke-dashoffset:42; animation:rzpStroke .4s .32s ease forwards; }
+@keyframes rzpPop { from { transform:scale(.6); opacity:0; } to { transform:scale(1); opacity:1; } }
+@keyframes rzpStroke { to { stroke-dashoffset:0; } }
+
+.rzp-success-body h1 { margin:0; font:800 28px Manrope,sans-serif; color:#11263d; letter-spacing:-.5px; }
+.rzp-success-amount { margin:8px 0 10px; font:800 32px Manrope,sans-serif; color:#18a957; }
+.rzp-success-sub { margin:0 0 24px; max-width:500px; font-size:13px; line-height:1.7; color:#536374; }
+.rzp-receipt-box { width:min(520px,100%); background:#f7f9fc; border:1px solid #e1e8f0; border-radius:14px; padding:16px 20px; display:grid; gap:12px; text-align:left; margin-bottom:26px; }
+.rzp-receipt-box > div { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #e9eef4; padding-bottom:10px; font-size:12px; }
+.rzp-receipt-box > div:last-child { border-bottom:0; padding-bottom:0; }
+.rzp-receipt-box span { color:#6c7b8c; }
+.rzp-receipt-box strong { color:#12253a; text-align:right; }
+.rzp-success-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
